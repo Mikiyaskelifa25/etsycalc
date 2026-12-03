@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* EtsyCalc light theme — Etsy brand palette (Etsy Orange #F1641E).
+     Light is the comfortable default for client-facing use; values are
+     verified for WCAG AA in their real usage. */
+  --background: #faf9f8;
+  --surface: #ffffff;
+  --ink: #222222;
+  --ink-soft: #595959;
+  --ink-faint: #6f6f6f;
+  --brand: #f1641e;
+  --brand-strong: #be4412;
+  --brand-soft: #fff1ea;
+  --brand-border: #f7c6ab;
+  --line: #e8e8e8;
+  --line-strong: #cfcbc8;
+  --danger: #b3261e;
+  --danger-soft: #fcedec;
+  --warning: #925e00;
+  --warning-soft: #fff6df;
+  --info: #1d5e8f;
+  --info-soft: #eaf3fb;
+  --chart-1: #f1641e;
+  --chart-2: #f78e56;
+  --chart-3: #fab18a;
+  --chart-4: #fdcdb3;
+  --chart-5: #222222;
+  --chart-6: #595959;
+  --chart-7: #9b9b9b;
+  --chart-8: #be4412;
+  color-scheme: light;
+  --tw-ring-offset-color: #faf9f8;
+}
+
+.dark {
+  /* Modern warm dark theme — same Etsy Orange accent on deep charcoal. */
+  --background: #161514;
+  --surface: #201e1d;
+  --ink: #f0eeec;
+  --ink-soft: #b8b3ae;
+  --ink-faint: #8f8a85;
+  --brand: #f1641e;
+  --brand-strong: #e6641f;
+  --brand-soft: #331f12;
+  --brand-border: #4f2c17;
+  --line: #32302e;
+  --line-strong: #454240;
+  --danger: #f87066;
+  --danger-soft: #2f1815;
+  --warning: #e8b04b;
+  --warning-soft: #2e2410;
+  --info: #7db8e8;
+  --info-soft: #14212e;
+  --chart-1: #f1641e;
+  --chart-2: #f97a35;
+  --chart-3: #fab18a;
+  --chart-4: #fdcdb3;
+  --chart-5: #e8e6e3;
+  --chart-6: #a8a4a0;
+  --chart-7: #7a766f;
+  --chart-8: #ff8b57;
+  color-scheme: dark;
+  --tw-ring-offset-color: #161514;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: var(--brand);
+    color: #ffffff;
+  }
+}
+
+/* Hero background dollar sign — slow, gentle drift (decor only) */
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(9deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(9deg);
+  }
+}
+.hero-dollar {
+  animation: hero-float 9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-dollar {
+    animation: none;
+  }
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+}
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Pure-CSS tooltips (tap-to-focus works on touch screens).
+   display:none keeps hidden bubbles out of layout so they never cause
+   horizontal overflow on small screens. */
+.tip-bubble {
+  display: none;
+}
+.tip:hover .tip-bubble,
+.tip:focus-within .tip-bubble {
+  display: block;
+}
+
+/* Print: results only — always print in light colors */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #222222 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-plain {
+    box-shadow: none !important;
+    border-color: #ddd !important;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
+.print-only {
+  display: none;
+}

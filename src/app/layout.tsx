@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  other: { "msvalidate.01": "F549BF99E3BB4D6FD991F0AF0175C79B" },
   openGraph: {
     type: "website",
     title: "EtsyCalc — Free Etsy Profit & Fee Calculators",

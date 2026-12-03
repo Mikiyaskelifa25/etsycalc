@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils/cn";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 function LogoMark({ className }: { className?: string }) {
@@ -19,21 +19,90 @@ function LogoMark({ className }: { className?: string }) {
   );
 }
 
-function closeDetails(event: React.MouseEvent<HTMLAnchorElement>) {
-  event.currentTarget.closest("details")?.removeAttribute("open");
+function NavDropdown({ label, children }: { label: string; children: (close: () => void) => React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((current) => !current)}
+        className="flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      >
+        {label}
+        <ChevronDown
+          className={cn("h-3.5 w-3.5 text-ink-faint transition-transform", open && "rotate-180")}
+          aria-hidden
+        />
+      </button>
+      {open ? (
+        <div className="absolute left-0 top-full z-50 mt-1 w-80 rounded-xl border border-line bg-surface p-2 shadow-lg">
+          {children(close)}
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
 
-  // Close the mobile panel whenever the route changes.
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!headerRef.current?.contains(event.target as Node)) setMobileOpen(false);
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMobileOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
+
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur">
+    <header ref={headerRef} className="no-print sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center gap-2" aria-label="EtsyCalc — home">
           <LogoMark className="h-8 w-8" />
@@ -43,101 +112,95 @@ export function SiteHeader() {
         {/* Desktop navigation + theme toggle + mobile menu trigger */}
         <div className="flex items-center gap-1">
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          <Link
-            href="/"
-            className={cn(
-              "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-brand-soft",
-              pathname === "/" ? "text-brand-strong" : "text-ink",
-            )}
-          >
-            Home
-          </Link>
+            <Link
+              href="/"
+              className={cn(
+                "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-brand-soft",
+                pathname === "/" ? "text-brand-strong" : "text-ink",
+              )}
+            >
+              Home
+            </Link>
 
-          <details className="group relative">
-            <summary className="flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-brand-soft marker:hidden">
-              Calculators
-              <ChevronDown className="h-3.5 w-3.5 text-ink-faint transition-transform group-open:rotate-180" aria-hidden />
-            </summary>
-            <div className="absolute left-0 top-full z-50 mt-1 w-80 rounded-xl border border-line bg-surface p-2 shadow-lg">
-              {CALCULATORS.map((item) => {
-                const Icon = item.icon;
-                return (
+            <NavDropdown label="Calculators">
+              {(close) =>
+                CALCULATORS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.slug}
+                      href={calculatorPath(item.slug)}
+                      onClick={close}
+                      className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
+                    >
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
+                        <Icon className="h-4 w-4" aria-hidden />
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-ink">{item.name}</span>
+                        <span className="block text-xs leading-snug text-ink-soft">{item.tagline}</span>
+                      </span>
+                    </Link>
+                  );
+                })
+              }
+            </NavDropdown>
+
+            <NavDropdown label="Guides">
+              {(close) => (
+                <>
+                  {ARTICLES.slice(0, 5).map((article) => (
+                    <Link
+                      key={article.slug}
+                      href={`/blog/${article.slug}`}
+                      onClick={close}
+                      className="block rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
+                    >
+                      <span className="block text-sm font-semibold text-ink">{article.title}</span>
+                    </Link>
+                  ))}
                   <Link
-                    key={item.slug}
-                    href={calculatorPath(item.slug)}
-                    onClick={closeDetails}
-                    className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
+                    href="/blog"
+                    onClick={close}
+                    className="mt-1 block rounded-lg p-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft"
                   >
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
-                      <Icon className="h-4 w-4" aria-hidden />
-                    </span>
-                    <span>
-                      <span className="block text-sm font-semibold text-ink">{item.name}</span>
-                      <span className="block text-xs leading-snug text-ink-soft">{item.tagline}</span>
-                    </span>
+                    All guides →
                   </Link>
-                );
-              })}
-            </div>
-          </details>
+                </>
+              )}
+            </NavDropdown>
 
-          <details className="group relative">
-            <summary className="flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-brand-soft marker:hidden">
-              Guides
-              <ChevronDown className="h-3.5 w-3.5 text-ink-faint transition-transform group-open:rotate-180" aria-hidden />
-            </summary>
-            <div className="absolute left-0 top-full z-50 mt-1 w-80 rounded-xl border border-line bg-surface p-2 shadow-lg">
-              {ARTICLES.slice(0, 5).map((article) => (
-                <Link
-                  key={article.slug}
-                  href={`/blog/${article.slug}`}
-                  onClick={closeDetails}
-                  className="block rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
-                >
-                  <span className="block text-sm font-semibold text-ink">{article.title}</span>
-                </Link>
-              ))}
-              <Link
-                href="/blog"
-                onClick={closeDetails}
-                className="mt-1 block rounded-lg p-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft"
-              >
-                All guides →
-              </Link>
-            </div>
-          </details>
+            <Link
+              href="/about"
+              className={cn(
+                "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-brand-soft",
+                pathname === "/about" ? "text-brand-strong" : "text-ink",
+              )}
+            >
+              About
+            </Link>
 
-          <Link
-            href="/about"
-            className={cn(
-              "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-brand-soft",
-              pathname === "/about" ? "text-brand-strong" : "text-ink",
-            )}
-          >
-            About
-          </Link>
-
-          <Link
-            href="/etsy-profit-calculator"
-            className="ml-2 inline-flex h-9 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-          >
-            Calculate Profit
-          </Link>
-        </nav>
+            <Link
+              href="/etsy-profit-calculator"
+              className="ml-2 inline-flex h-9 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            >
+              Calculate Profit
+            </Link>
+          </nav>
 
           <ThemeToggle />
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:hidden"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMobileOpen((open) => !open)}
-        >
-          {mobileOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
-        </button>
+          {/* Mobile menu button */}
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:hidden"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            {mobileOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+          </button>
         </div>
       </div>
 
@@ -146,6 +209,9 @@ export function SiteHeader() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a")) setMobileOpen(false);
+          }}
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-surface px-4 pb-6 pt-3 md:hidden"
         >
           <p className="px-1 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-ink-faint">Calculators</p>

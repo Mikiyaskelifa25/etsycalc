@@ -125,6 +125,12 @@ export default function HomePage() {
               >
                 Explore Free Tools
               </Link>
+              <Link
+                href="/sales-tax-nexus"
+                className="inline-flex h-12 items-center rounded-lg border border-line-strong bg-surface px-6 text-base font-semibold text-ink transition-colors hover:border-brand-border hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                Check Sales Tax Nexus
+              </Link>
             </div>
             <ul className="mt-9 space-y-3">
               {[
@@ -256,6 +262,13 @@ export default function HomePage() {
               </Link>
             );
           })}
+          <Link href="/sales-tax-nexus" className="group rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand-border hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand group-hover:bg-surface">
+              <ShieldCheck className="h-5 w-5" aria-hidden />
+            </span>
+            <h3 className="mt-3 text-base font-semibold text-ink group-hover:text-brand-strong">US Sales Tax Nexus Checker</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Check economic nexus thresholds by state with an interactive US map.</p>
+          </Link>
         </div>
         <Link href="#calculators" className="mt-4 inline-block text-sm font-medium text-brand hover:text-brand-strong">
           …plus the break-even, discount, monthly-profit and handmade calculators in the menu above.
@@ -421,6 +434,22 @@ export default function HomePage() {
               Break down Etsy fees
             </Link>
           </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+        <h2 className="text-2xl font-bold text-ink sm:text-3xl">More seller tools and nexus guides</h2>
+        <p className="mt-2 max-w-3xl text-ink-soft">Use EtsyCalc for Etsy profit, pricing, and fee calculators — and for multichannel sales tax nexus checks for Etsy, Amazon, Shopify, and other online stores.</p>
+        <div className="mt-4 flex flex-wrap gap-2 text-sm">
+          {[
+            ["/dashboard","Seller dashboard"],
+            ["/sales-tax-nexus","US sales tax nexus checker"],
+            ["/economic-nexus-calculator","Economic nexus calculator"],
+            ["/us-sales-tax-nexus-calculator","US sales tax nexus calculator"],
+            ["/etsy-sales-tax-nexus","Etsy sales tax nexus"],
+            ["/amazon-sales-tax-nexus","Amazon sales tax nexus"],
+            ["/shopify-sales-tax-nexus","Shopify sales tax nexus"],
+            ["/state-sales-tax-nexus","State sales tax nexus"],
+          ].map(([href,label]) => <Link key={href ?? "/"} href={href ?? "/"} className="rounded-lg border border-line bg-surface px-3 py-2 text-brand hover:bg-brand-soft">{label}</Link>)}
         </div>
       </section>
     </>

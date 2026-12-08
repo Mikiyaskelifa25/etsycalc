@@ -5,9 +5,9 @@
  */
 export const site = {
   name: "EtsyCalc",
-  tagline: "Know Your Real Etsy Profit Before You Sell",
+  tagline: "Calculate Better. Sell Smarter. Grow Profitably.",
   description:
-    "EtsyCalc is a free Etsy calculator suite: profit, fees, pricing, Offsite Ads, break-even, ROAS and more. See your real profit per order before you list — no sign-up.",
+    "EtsyCalc is a free seller business toolkit: Etsy profit and fee calculators, pricing and ROAS tools, and a US sales tax nexus checker. Know your real profit and make better decisions — no sign-up.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://etsycalc.com").replace(/\/$/, ""),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@etsycalc.com",
   locale: "en_US",

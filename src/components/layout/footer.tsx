@@ -29,6 +29,14 @@ export function SiteFooter() {
               ))}
             </ul>
           </nav>
+          <nav aria-label="Footer seller tools">
+            <p className="text-sm font-semibold text-ink">Seller tools</p>
+            <ul className="mt-3 space-y-2">
+              <li><Link href="/dashboard" className="text-sm text-ink-soft transition-colors hover:text-brand">Seller Dashboard</Link></li>
+              <li><Link href="/sales-tax-nexus" className="text-sm text-ink-soft transition-colors hover:text-brand">US Sales Tax Nexus Checker</Link></li>
+              <li><Link href="/resources" className="text-sm text-ink-soft transition-colors hover:text-brand">Seller Resources</Link></li>
+            </ul>
+          </nav>
           <nav aria-label="Footer guides">
             <p className="text-sm font-semibold text-ink">Guides</p>
             <ul className="mt-3 space-y-2">

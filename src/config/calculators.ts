@@ -115,3 +115,11 @@ export function getCalculator(slug: string): CalculatorMeta | undefined {
 }
 
 export const POPULAR_CALCULATORS = CALCULATORS.filter((c) => c.popular);
+
+export const NEXUS_TOOL = {
+  slug: "sales-tax-nexus",
+  name: "US Sales Tax Nexus Checker",
+  shortName: "Sales Tax Nexus",
+  tagline: "Check economic nexus thresholds by state with a visual US map.",
+  href: "/sales-tax-nexus",
+} as const;

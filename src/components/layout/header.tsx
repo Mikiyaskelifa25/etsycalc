@@ -1,9 +1,9 @@
 "use client";
 
-import { ARTICLES } from "@/content/blog";
+import { ARTICLE_SUMMARIES } from "@/content/blog/summaries";
 import { CALCULATORS, calculatorPath } from "@/config/calculators";
 import { cn } from "@/lib/utils/cn";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { BarChart3, ChevronDown, Menu, Scale, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -122,34 +122,59 @@ export function SiteHeader() {
               Home
             </Link>
 
-            <NavDropdown label="Calculators">
-              {(close) =>
-                CALCULATORS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.slug}
-                      href={calculatorPath(item.slug)}
-                      onClick={close}
-                      className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
-                    >
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
-                        <Icon className="h-4 w-4" aria-hidden />
-                      </span>
-                      <span>
-                        <span className="block text-sm font-semibold text-ink">{item.name}</span>
-                        <span className="block text-xs leading-snug text-ink-soft">{item.tagline}</span>
-                      </span>
-                    </Link>
-                  );
-                })
-              }
+            <Link
+              href="/dashboard"
+              className={cn(
+                "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-brand-soft",
+                pathname === "/dashboard" ? "text-brand-strong" : "text-ink",
+              )}
+            >
+              Dashboard
+            </Link>
+
+            <NavDropdown label="Tools">
+              {(close) => (
+                <>
+                  {CALCULATORS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.slug}
+                        href={calculatorPath(item.slug)}
+                        onClick={close}
+                        className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
+                      >
+                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
+                          <Icon className="h-4 w-4" aria-hidden />
+                        </span>
+                        <span>
+                          <span className="block text-sm font-semibold text-ink">{item.name}</span>
+                          <span className="block text-xs leading-snug text-ink-soft">{item.tagline}</span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                  <Link
+                    href="/sales-tax-nexus"
+                    onClick={close}
+                    className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
+                  >
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
+                      <Scale className="h-4 w-4" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-ink">US Sales Tax Nexus Checker</span>
+                      <span className="block text-xs leading-snug text-ink-soft">Interactive state map and threshold checks.</span>
+                    </span>
+                  </Link>
+                </>
+              )}
             </NavDropdown>
 
             <NavDropdown label="Guides">
               {(close) => (
                 <>
-                  {ARTICLES.slice(0, 5).map((article) => (
+                  {ARTICLE_SUMMARIES.slice(0, 5).map((article) => (
                     <Link
                       key={article.slug}
                       href={`/blog/${article.slug}`}
@@ -228,8 +253,20 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <Link href="/sales-tax-nexus" className="flex items-center gap-3 rounded-lg p-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand-soft">
+            <Scale className="h-4 w-4 text-brand" aria-hidden />
+            US Sales Tax Nexus Checker
+          </Link>
+          <Link href="/dashboard" className="flex items-center gap-3 rounded-lg p-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand-soft">
+            <BarChart3 className="h-4 w-4 text-brand" aria-hidden />
+            Seller Dashboard
+          </Link>
+          <Link href="/economic-nexus-calculator" className="flex items-center gap-3 rounded-lg p-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand-soft">
+            <Scale className="h-4 w-4 text-brand" aria-hidden />
+            Economic Nexus Calculator
+          </Link>
           <p className="px-1 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-ink-faint">Guides</p>
-          {ARTICLES.slice(0, 5).map((article) => (
+          {ARTICLE_SUMMARIES.slice(0, 5).map((article) => (
             <Link
               key={article.slug}
               href={`/blog/${article.slug}`}

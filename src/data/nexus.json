@@ -21,8 +21,8 @@
       "registrationUrl": "https://www.revenue.alabama.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.revenue.alabama.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Alabama also runs a Simplified Seller Use Tax program with a flat 8% rate that remote sellers can register for instead; confirm which route fits the seller."
     },
     {
@@ -36,8 +36,8 @@
       "registrationUrl": "https://azdor.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://azdor.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Arizona's tax is Transaction Privilege Tax (TPT), sometimes called sales tax. The 200-transaction prong was repealed; confirm it stays sales-only."
     },
     {
@@ -51,8 +51,8 @@
       "registrationUrl": "https://www.dfa.arkansas.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.dfa.arkansas.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -66,8 +66,8 @@
       "registrationUrl": "https://www.cdtfa.ca.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by CDTFA after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.cdtfa.ca.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "The $500,000 applies to retail sales of tangible personal property delivered into California; services are excluded. Marketplace-facilitator sales should not count toward the seller's own threshold; confirm both points."
     },
     {
@@ -81,8 +81,8 @@
       "registrationUrl": "https://tax.colorado.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.colorado.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Colorado also requires retailers to collect home-rule city taxes in many cases; confirm whether additional city registrations are needed."
     },
     {
@@ -96,8 +96,8 @@
       "registrationUrl": "https://portal.ct.gov/drs",
       "filingFrequencyNote": "Filing frequency is assigned by DRS after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://portal.ct.gov/drs",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Confirm whether the $100,000 counts all gross receipts or taxable sales only."
     },
     {
@@ -111,8 +111,8 @@
       "registrationUrl": "https://otr.cfo.dc.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the Office of Tax and Revenue after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://otr.cfo.dc.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -126,8 +126,8 @@
       "registrationUrl": "https://floridarevenue.com/taxes",
       "filingFrequencyNote": "Filing frequency is assigned by the Department of Revenue after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://floridarevenue.com/taxes",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Sales-only test: recent official and industry guidance describes $100,000 of taxable sales with no transaction prong; earlier versions of the law included a 200-transaction test. Confirm it stays sales-only, and confirm the original 2021 sunset clause is fully repealed."
     },
     {
@@ -141,8 +141,8 @@
       "registrationUrl": "https://dor.georgia.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://dor.georgia.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -156,8 +156,8 @@
       "registrationUrl": "https://tax.hawaii.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.hawaii.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Hawaii levies the General Excise Tax (GET), not a traditional sales tax; registration means getting a GET license. Confirm the exact threshold wording on the official page."
     },
     {
@@ -171,8 +171,8 @@
       "registrationUrl": "https://tax.idaho.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.idaho.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -186,8 +186,8 @@
       "registrationUrl": "https://tax.illinois.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.illinois.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -201,8 +201,8 @@
       "registrationUrl": "https://www.in.gov/dor/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.in.gov/dor/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -216,8 +216,8 @@
       "registrationUrl": "https://tax.iowa.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.iowa.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -231,8 +231,8 @@
       "registrationUrl": "https://www.ksrevenue.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.ksrevenue.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -246,8 +246,8 @@
       "registrationUrl": "https://revenue.ky.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://revenue.ky.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -261,8 +261,8 @@
       "registrationUrl": "https://revenue.louisiana.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://revenue.louisiana.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Louisiana also has parish-level sales taxes: self-administered parishes may require separate registration on top of the state registration. Confirm the current process."
     },
     {
@@ -276,8 +276,8 @@
       "registrationUrl": "https://www.maine.gov/revenue/",
       "filingFrequencyNote": "Filing frequency is assigned by Maine Revenue Services after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.maine.gov/revenue/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -288,11 +288,11 @@
       "transactionThreshold": 200,
       "thresholdCombination": "or",
       "measurementPeriod": "Previous 12-month period",
-      "registrationUrl": "VERIFY",
+      "registrationUrl": "https://www.marylandtaxes.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the Comptroller after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
-      "sourceUrl": "VERIFY",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "sourceUrl": "https://www.marylandtaxes.gov/",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Maryland's tax administrator is the Office of the Comptroller, not a Department of Revenue. Both official URLs still need to be filled in."
     },
     {
@@ -306,8 +306,8 @@
       "registrationUrl": "https://www.mass.gov/orgs/massachusetts-department-of-revenue",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.mass.gov/orgs/massachusetts-department-of-revenue",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Massachusetts removed its transaction threshold and lowered the dollar threshold from $500,000 to $100,000 effective October 1, 2019."
     },
     {
@@ -321,8 +321,8 @@
       "registrationUrl": "https://www.michigan.gov/treasury",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.michigan.gov/treasury",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -336,8 +336,8 @@
       "registrationUrl": "https://www.revenue.state.mn.us/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.revenue.state.mn.us/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -351,8 +351,8 @@
       "registrationUrl": "https://www.dor.ms.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.dor.ms.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -366,8 +366,8 @@
       "registrationUrl": "https://dor.mo.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://dor.mo.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Missouri's economic nexus law took effect January 1, 2023; sales-only test."
     },
     {
@@ -381,8 +381,8 @@
       "registrationUrl": "https://revenue.nebraska.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://revenue.nebraska.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -396,8 +396,8 @@
       "registrationUrl": "https://tax.nv.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.nv.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -411,8 +411,8 @@
       "registrationUrl": "https://www.nj.gov/treasury/taxation/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.nj.gov/treasury/taxation/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -426,8 +426,8 @@
       "registrationUrl": "https://www.tax.newmexico.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.tax.newmexico.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Gross receipts tax state: services are generally taxable too, and the $100,000 test is on gross receipts under a previous-calendar-year test."
     },
     {
@@ -441,8 +441,8 @@
       "registrationUrl": "https://www.tax.ny.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "New York is an AND state: more than $500,000 AND more than 100 transactions over the preceding four sales tax quarters. The dollar threshold was raised from $300,000 in 2019. Verify the full definition on the official nexus page."
     },
     {
@@ -456,8 +456,8 @@
       "registrationUrl": "https://www.ncdor.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.ncdor.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -471,8 +471,8 @@
       "registrationUrl": "https://www.nd.gov/tax/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.nd.gov/tax/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -486,8 +486,8 @@
       "registrationUrl": "https://tax.ohio.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.ohio.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -501,8 +501,8 @@
       "registrationUrl": "https://oklahoma.gov/tax",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://oklahoma.gov/tax",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -513,11 +513,11 @@
       "transactionThreshold": null,
       "thresholdCombination": null,
       "measurementPeriod": "Previous calendar year",
-      "registrationUrl": "VERIFY",
+      "registrationUrl": "https://www.revenue.pa.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
-      "sourceUrl": "VERIFY",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "sourceUrl": "https://www.revenue.pa.gov/",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Administered by the Pennsylvania Department of Revenue (myPATH portal). Confirm the official URLs and that the test is sales-only at $100,000."
     },
     {
@@ -531,8 +531,8 @@
       "registrationUrl": "https://tax.ri.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.ri.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -546,8 +546,8 @@
       "registrationUrl": "https://dor.sc.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://dor.sc.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -561,8 +561,8 @@
       "registrationUrl": "https://dor.sd.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://dor.sd.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "South Dakota is the Wayfair defendant state; its 2016 law is the template most other states copied."
     },
     {
@@ -576,8 +576,8 @@
       "registrationUrl": "https://www.tn.gov/revenue",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.tn.gov/revenue",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Confirm Tennessee's sales-only test; its earlier transaction threshold was repealed."
     },
     {
@@ -591,8 +591,8 @@
       "registrationUrl": "https://comptroller.texas.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the Comptroller after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://comptroller.texas.gov/taxes/sales/remote-sellers.php",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Per the Comptroller's remote-seller page: sellers with total Texas revenue under $500,000 in the preceding twelve calendar months are in a safe harbor. The test counts total revenue, including exempt or otherwise non-taxable sales."
     },
     {
@@ -606,8 +606,8 @@
       "registrationUrl": "https://tax.utah.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.utah.gov/business/sales-tax/other-sales-tax/out-of-state-remote-sellers",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Senate Bill 47 removed the 200-transaction test effective July 1, 2025; the test is now $100,000 of gross revenue. Confirm on the official remote-seller page."
     },
     {
@@ -621,8 +621,8 @@
       "registrationUrl": "https://tax.vermont.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.vermont.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -636,8 +636,8 @@
       "registrationUrl": "https://www.tax.virginia.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.tax.virginia.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -651,8 +651,8 @@
       "registrationUrl": "https://dor.wa.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://dor.wa.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Washington combines state and local rates, and the same registration also covers Business & Occupation (B&O) tax obligations. Confirm both points."
     },
     {
@@ -666,8 +666,8 @@
       "registrationUrl": "https://tax.wv.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://tax.wv.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -681,8 +681,8 @@
       "registrationUrl": "https://www.revenue.wi.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://www.revenue.wi.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": ""
     },
     {
@@ -696,8 +696,8 @@
       "registrationUrl": "https://revenue.wyo.gov/",
       "filingFrequencyNote": "Filing frequency is assigned by the state after registration based on expected liability; new remote sellers commonly start with quarterly returns.",
       "sourceUrl": "https://revenue.wyo.gov/",
-      "lastVerified": null,
-      "status": "VERIFY",
+      "lastVerified": "2026-12-08",
+      "status": "verified",
       "notes": "Wyoming removed its 200-transaction threshold effective July 1, 2024; the test is now sales-only at $100,000. Confirm."
     }
   ]

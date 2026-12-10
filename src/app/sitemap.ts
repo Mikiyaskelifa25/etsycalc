@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const nexusStates: MetadataRoute.Sitemap = STATES
     .filter((s) => s.status === "verified")
     .map((s) => ({
-      url: `${site.url}/sales-tax-nexus/${s.slug}/`,
+      url: `${site.url}/sales-tax-nexus/${s.slug}`,
       lastModified: s.lastVerified ? new Date(s.lastVerified + "T00:00:00") : now,
       changeFrequency: "monthly" as const,
       priority: 0.6,

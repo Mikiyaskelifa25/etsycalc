@@ -19,7 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   if (!s) return {};
   const title = `Sales Tax Nexus in ${s.state} — Thresholds & Rules`;
   const description = `${s.state} economic nexus threshold for remote sellers: ${thresholdSummary(s)}, ${s.measurementPeriod}. See official state sources, marketplace rules and registration links.`;
-  return { ...buildMetadata({ title, description, path: `/sales-tax-nexus/${s.slug}/` }), robots: s.status === "verified" ? { index: true, follow: true } : { index: false, follow: true } };
+  return {
+    ...buildMetadata({ title, description, path: `/sales-tax-nexus/${s.slug}` }),
+    robots: isVerified(s) ? { index: true, follow: true } : { index: false, follow: true },
+  };
 }
 
 function testSentence(s: (typeof STATES)[number]): string {
@@ -39,13 +42,14 @@ export default async function StateNexusPage({ params }: { params: Promise<{ sta
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Sales Tax Nexus", path: "/sales-tax-nexus" }, { name: s.state, path: `/sales-tax-nexus/${s.slug}/` }]} />
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Sales Tax Nexus", path: "/sales-tax-nexus" }, { name: s.state, path: `/sales-tax-nexus/${s.slug}` }]} />
       <article>
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Sales tax nexus in {s.state}</h1>
           <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${verified ? "border-green-600/30 bg-green-50 text-green-800 dark:bg-green-950" : "border-amber-600/30 bg-warning-soft text-warning"}`}>{verified ? `Verified ${s.lastVerified}` : "Needs verification"}</span>
         </div>
         <p className="mt-4 leading-relaxed text-ink-soft">Economic nexus rules for remote sellers in {s.state}, with official links and practical limitations. Use the numbers only after confirming them against the state&apos;s official source.</p>
+        <p className="mt-2 text-sm text-ink-faint">Last checked: {s.lastVerified ?? "Not yet verified"}.</p>
 
         {!verified && (
           <div className="mt-6 rounded-xl border border-warning/30 bg-warning-soft p-4 text-sm text-warning">
@@ -59,7 +63,7 @@ export default async function StateNexusPage({ params }: { params: Promise<{ sta
             ["Transaction threshold", s.transactionThreshold !== null ? formatInt(s.transactionThreshold) : "None / verify"],
             ["Combination", s.thresholdCombination === "and" ? "Both tests (AND)" : s.thresholdCombination === "or" ? "Either test (OR)" : "Sales only / verify"],
             ["Measurement period", s.measurementPeriod],
-            ["Last verified", s.lastVerified ?? "Not verified"],
+            ["Last checked", s.lastVerified ?? "Not verified"],
             ["Marketplace facilitator rules", "Confirm on official state source; marketplace sales may be excluded from your own threshold in many states."],
           ].map(([label, value]) => (
             <div key={label} className="rounded-xl border border-line bg-surface p-4"><p className="text-xs text-ink-faint">{label}</p><p className="mt-1 font-medium text-ink">{value}</p></div>
@@ -86,7 +90,7 @@ export default async function StateNexusPage({ params }: { params: Promise<{ sta
         <section className="mt-10">
           <h2 className="text-lg font-bold text-ink">Other state guides</h2>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {related.map((r) => <Link key={r.code} className="text-brand hover:underline" href={`/sales-tax-nexus/${r.slug}/`}>{r.state}</Link>)}
+            {related.map((r) => <Link key={r.code} className="text-brand hover:underline" href={`/sales-tax-nexus/${r.slug}`}>{r.state}</Link>)}
           </div>
         </section>
 
@@ -94,8 +98,8 @@ export default async function StateNexusPage({ params }: { params: Promise<{ sta
       </article>
 
       <JsonLd data={[
-        breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Sales Tax Nexus", path: "/sales-tax-nexus" }, { name: s.state, path: `/sales-tax-nexus/${s.slug}/` }]),
-        articleSchema({ title: `Sales Tax Nexus in ${s.state}`, description: `Economic nexus threshold and rules for ${s.state}.`, path: `/sales-tax-nexus/${s.slug}/`, publishedOn: "2026-12-08", updatedOn: s.lastVerified ?? "2026-12-08", authorName: "EtsyCalc" }),
+        breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Sales Tax Nexus", path: "/sales-tax-nexus" }, { name: s.state, path: `/sales-tax-nexus/${s.slug}` }]),
+        articleSchema({ title: `Sales Tax Nexus in ${s.state}`, description: `Economic nexus threshold and rules for ${s.state}.`, path: `/sales-tax-nexus/${s.slug}`, publishedOn: s.lastVerified ?? "2026-12-08", updatedOn: s.lastVerified ?? "2026-12-08", authorName: "EtsyCalc" }),
       ]} />
     </div>
   );

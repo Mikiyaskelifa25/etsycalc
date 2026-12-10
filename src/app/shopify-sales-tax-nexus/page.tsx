@@ -37,7 +37,7 @@ export default function Page() {
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-bold text-ink">State guides</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {STATES.slice(0, 18).map((s) => <Link key={s.code} href={`/sales-tax-nexus/${s.slug}/`} className="text-sm text-brand hover:underline">{s.state}</Link>)}
+          {STATES.slice(0, 18).map((s) => <Link key={s.code} href={`/sales-tax-nexus/${s.slug}`} className="text-sm text-brand hover:underline">{s.state}</Link>)}
         </div>
         <Link href="/sales-tax-nexus" className="mt-3 inline-block text-sm font-medium text-brand hover:underline">View all states →</Link>
       </section>

@@ -56,7 +56,7 @@ export default function SalesTaxNexusPage() {
         <p className="mt-2 text-ink-soft">State pages include thresholds, measurement periods, notes, and official links. Unverified data is clearly marked.</p>
         <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {STATES.map((s) => (
-            <Link key={s.code} href={`/sales-tax-nexus/${s.slug}/`} className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink hover:border-brand-border hover:bg-brand-soft">
+            <Link key={s.code} href={`/sales-tax-nexus/${s.slug}`} className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink hover:border-brand-border hover:bg-brand-soft">
               {s.state}{s.status === "VERIFY" ? <span className="ml-2 text-xs text-ink-faint">(verify)</span> : ""}
             </Link>
           ))}

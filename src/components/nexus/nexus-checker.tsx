@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { STATES, STATE_BY_CODE, NO_SALES_TAX_STATES, formatMoney, formatInt, thresholdSummary, statusLabel, type NexusStatus } from "@/lib/nexus/nexus-data";
+import { STATES, STATE_BY_CODE, NO_SALES_TAX_STATES, formatMoney, formatInt, thresholdSummary, statusLabel, isVerified, type NexusStatus } from "@/lib/nexus/nexus-data";
 import NexusCore from "@/lib/nexus/nexus-core";
 import dynamic from "next/dynamic";
 import type { MapStatus } from "@/components/nexus/us-nexus-map";
@@ -229,7 +229,7 @@ export function NexusChecker() {
                         <div className="flex flex-wrap items-center gap-2">
                           <button className="text-left text-base font-semibold text-ink hover:text-brand" onClick={()=>setActiveState(st.code)}>{st.state}</button>
                           <Badge tone={tone.badge}>{tone.label}</Badge>
-                          {st.status === "VERIFY" && <Badge tone="neutral">Needs verification</Badge>}
+                          {!isVerified(st) && <Badge tone="neutral">Needs verification</Badge>}
                         </div>
                         <p className="mt-1 text-xs text-ink-faint">Threshold: {thresholdSummary(st)} · {st.measurementPeriod}</p>
                       </div>
@@ -273,7 +273,7 @@ export function NexusChecker() {
                 <div className="space-y-3 text-sm">
                   <div className="flex flex-wrap gap-2">
                     {activeRow && <Badge tone={STATUS_TONE[activeRow.res.status].badge}>{STATUS_TONE[activeRow.res.status].label}</Badge>}
-                    {active.status === "VERIFY" ? <Badge tone="warning">Needs verification</Badge> : <Badge tone="brand">Verified</Badge>}
+                    {isVerified(active) ? <Badge tone="brand">Verified {active.lastVerified}</Badge> : <Badge tone="warning">Needs verification</Badge>}
                   </div>
                   <dl className="grid grid-cols-2 gap-3">
                     <div><dt className="text-xs text-ink-faint">Sales threshold</dt><dd className="font-medium text-ink">{formatMoney(active.salesThreshold)}</dd></div>
@@ -288,7 +288,7 @@ export function NexusChecker() {
                   <p className="text-ink-soft">{active.notes || "No additional notes."}</p>
                   <div className="flex flex-wrap gap-2">
                     <a className="inline-flex h-9 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-strong" href={active.registrationUrl} target="_blank" rel="noopener noreferrer">Registration portal</a>
-                    <a className="inline-flex h-9 items-center rounded-lg border border-line px-3 text-sm font-medium text-ink hover:bg-brand-soft" href={`/sales-tax-nexus/${active.slug}/`}>State guide</a>
+                    <a className="inline-flex h-9 items-center rounded-lg border border-line px-3 text-sm font-medium text-ink hover:bg-brand-soft" href={`/sales-tax-nexus/${active.slug}`}>State guide</a>
                   </div>
                 </div>
               )}

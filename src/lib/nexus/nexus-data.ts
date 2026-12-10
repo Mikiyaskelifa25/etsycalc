@@ -52,7 +52,7 @@ export function formatInt(n: number | null): string {
 }
 
 export function isVerified(s: Jurisdiction): boolean {
-  return s.status === "verified" && !!s.lastVerified;
+  return s.status === "verified" && !!s.lastVerified && !!s.sourceUrl;
 }
 
 export function statusLabel(status: NexusStatus): string {

@@ -95,8 +95,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ))}
         </ul>
         <p className="mt-3 text-xs leading-relaxed text-ink-faint">
-          Fee figures in this guide reflect EtsyCalc&apos;s verified dataset. Etsy may change rates at any time —
-          always confirm current charges in your Etsy Payments account and the official Help Center.
+          {article.marketplace && article.marketplace !== "etsy"
+            ? "Fee figures in this guide are editable example assumptions, not an official quote. Marketplaces may change rates at any time — always confirm current charges in your seller account and the official documentation."
+            : "Fee figures in this guide reflect EtsyCalc's verified dataset. Etsy may change rates at any time — always confirm current charges in your Etsy Payments account and the official Help Center."}
         </p>
       </section>
 

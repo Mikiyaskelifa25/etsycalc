@@ -1,4 +1,5 @@
 import { adsAndPlanningGuides } from "./ads-and-planning";
+import { marketplaceGuides } from "./marketplaces";
 import { pricingGuides } from "./pricing-and-products";
 import { profitGuides } from "./profit-and-fees";
 import type { Article } from "@/types/content";
@@ -12,6 +13,7 @@ export const ARTICLES: Article[] = [
   ...profitGuides,
   ...pricingGuides,
   ...adsAndPlanningGuides,
+  ...marketplaceGuides,
 ];
 
 export function getArticle(slug: string): Article | undefined {

@@ -31,6 +31,7 @@ export type Block =
 
 export interface Article {
   slug: string;
+  marketplace?: "etsy" | "amazon" | "shopify" | "ebay";
   title: string;
   description: string;
   publishedOn: string;

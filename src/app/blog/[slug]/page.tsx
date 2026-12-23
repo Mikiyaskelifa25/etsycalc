@@ -17,6 +17,15 @@ export function generateStaticParams() {
   return ARTICLES.map((article) => ({ slug: article.slug }));
 }
 
+function relatedArticles(slug: string) {
+  const index = ARTICLES.findIndex((a) => a.slug === slug);
+  if (index < 0) return ARTICLES.slice(0, 4);
+  const count = ARTICLES.length;
+  return [2, 1, -1, -2]
+    .map((offset) => ARTICLES[(index + offset + count) % count])
+    .filter((a): a is (typeof ARTICLES)[number] => Boolean(a));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
@@ -115,9 +124,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <div className="mt-10 border-t border-line pt-6">
         <h2 className="text-sm font-semibold text-ink">Keep reading</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {ARTICLES.filter((a) => a.slug !== article.slug)
-            .slice(0, 4)
-            .map((other) => (
+          {relatedArticles(article.slug).map((other) => (
               <Link
                 key={other.slug}
                 href={`/blog/${other.slug}`}

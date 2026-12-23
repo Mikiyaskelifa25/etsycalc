@@ -1,5 +1,4 @@
 import { getCurrency, type CurrencyCode } from "@/config/currencies";
-import type { FeeLine } from "@/lib/calculators/etsy-fees";
 import { formatMoney, type Minor } from "@/lib/money";
 import { cn } from "@/lib/utils/cn";
 import { ChevronDown, Info, ShieldAlert } from "lucide-react";
@@ -45,12 +44,21 @@ export function ResultsGrid({ children, className }: { children: ReactNode; clas
   );
 }
 
+/** Fee fields shared by the Etsy and marketplace engines. */
+export interface FeeLineLike {
+  kind: string;
+  label: string;
+  amountMinor: Minor;
+  formula: string;
+  note?: string;
+}
+
 export function FeeBreakdownList({
   lines,
   currency,
   title = "Fee breakdown",
 }: {
-  lines: FeeLine[];
+  lines: FeeLineLike[];
   currency: CurrencyCode;
   title?: string;
 }) {

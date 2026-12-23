@@ -6,8 +6,8 @@ import { FaqList } from "@/components/content/sections";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArticleCard as GuideCard } from "@/components/blog/article-card";
 import { POPULAR_CALCULATORS, calculatorPath } from "@/config/calculators";
+import { MARKETPLACE_HUBS } from "@/config/marketplace-tools";
 import { ARTICLES } from "@/content/blog";
-import { site } from "@/config/site";
 import {
   calculateEtsyFees,
   computeProfit,
@@ -15,14 +15,15 @@ import {
 } from "@/lib/calculators";
 import { formatMoney, formatPercent } from "@/lib/money";
 import { faqPageSchema, FEE_DATA_NOTE } from "@/lib/seo/schema";
-import { BadgePercent, BarChart3, Check, PiggyBank, Receipt, ShieldCheck, Wallet } from "lucide-react";
+import { BadgePercent, BarChart3, Check, PiggyBank, Receipt, Scale, ShieldCheck, Wallet } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
   title: {
-    absolute: "EtsyCalc — Free Etsy Profit & Fee Calculators",
+    absolute: "Free Seller Profit & Fee Calculators | EtsyCalc",
   },
-  description: site.description,
+  description:
+    "Calculate your real selling profit with free Etsy, Amazon, eBay, and Shopify calculators. Estimate marketplace fees, advertising costs, shipping, expenses, and profit.",
   alternates: { canonical: "/" },
 };
 
@@ -103,14 +104,14 @@ export default function HomePage() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-strong">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-              Based on Etsy&apos;s official fee rates · No sign-up
+              Etsy, Amazon, eBay &amp; Shopify calculators · No sign-up
             </p>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              Know Your Real Etsy Profit Before You Sell.
+              Calculate Your Real Profit Selling Online
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft lg:text-xl">
-              Calculate Etsy fees, product costs, profit margins, and break-even prices with free, easy-to-use seller
-              tools.
+              Estimate marketplace fees, shipping, advertising and product costs — then see the profit you actually
+              keep on Etsy, Amazon, eBay or Shopify.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -134,9 +135,9 @@ export default function HomePage() {
             </div>
             <ul className="mt-9 space-y-3">
               {[
-                "Understand your selling fees — every line, in your currency.",
+                "Understand marketplace fees — every line, in your currency.",
                 "Find profitable product prices before you list.",
-                "Track your real earnings after costs, labor and ads.",
+                "Compare the same product across Etsy, Amazon, eBay and Shopify.",
               ].map((benefit) => (
                 <li key={benefit} className="flex items-start gap-2.5 text-sm font-medium text-ink">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft">
@@ -243,7 +244,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14" id="calculators">
         <h2 className="text-2xl font-bold text-ink sm:text-3xl">Popular free calculators</h2>
         <p className="mt-2 max-w-2xl text-ink-soft">
-          Ten focused tools, each with the fee math verified against Etsy&apos;s documentation.
+          Ten focused Etsy tools, each with the fee math verified against Etsy&apos;s documentation.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {POPULAR_CALCULATORS.map((calc) => {
@@ -275,6 +276,52 @@ export default function HomePage() {
         </Link>
 
         <AdSlot placement="home" className="mt-10" />
+      </section>
+
+      {/* ---------------------------------------------------- marketplace calculators */}
+      <section className="border-y border-line bg-surface" id="marketplaces">
+        <div className="mx-auto max-w-6xl px-4 py-14">
+          <h2 className="text-2xl font-bold text-ink sm:text-3xl">Amazon, eBay &amp; Shopify calculators</h2>
+          <p className="mt-2 max-w-2xl text-ink-soft">
+            The same product can earn very different profit on different marketplaces. Every tool keeps its fee
+            assumptions visible and editable — no hidden rates baked into the result.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {MARKETPLACE_HUBS.map((hub) => {
+              const Icon = hub.icon;
+              return (
+                <Link
+                  key={hub.id}
+                  href={hub.path}
+                  className="group rounded-2xl border border-line bg-background p-5 transition-colors hover:border-brand-border hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand group-hover:bg-surface">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <h3 className="mt-3 text-base font-semibold text-ink group-hover:text-brand-strong">{hub.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{hub.description}</p>
+                </Link>
+              );
+            })}
+          </div>
+          <Link
+            href="/marketplace-profit-comparison"
+            className="mt-4 flex flex-col gap-3 rounded-2xl border border-brand-border bg-brand-soft p-5 transition-colors hover:bg-surface sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-brand">
+                <Scale className="h-5 w-5" aria-hidden />
+              </span>
+              <span>
+                <span className="block text-base font-semibold text-ink">Compare marketplaces side by side</span>
+                <span className="mt-1 block text-sm text-ink-soft">
+                  Run one product through Etsy, Amazon FBA, eBay and Shopify and rank the estimated net profit.
+                </span>
+              </span>
+            </span>
+            <span className="shrink-0 text-sm font-semibold text-brand-strong">Open comparison →</span>
+          </Link>
+        </div>
       </section>
 
       {/* ---------------------------------------------------- why */}

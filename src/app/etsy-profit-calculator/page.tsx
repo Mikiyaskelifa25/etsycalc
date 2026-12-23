@@ -91,6 +91,10 @@ export default function EtsyProfitCalculatorPage() {
           href: "/etsy-monthly-profit-calculator",
           label: "Project monthly profit",
         },
+        {
+          type: "p",
+          text: "Launching a new shop? Once you know your profit per order, use the contribution-per-order method to work out how many sales it takes to recover your startup costs — see [How to Calculate Break-Even Sales for Your Etsy Shop](/blog/how-to-calculate-break-even-sales-for-your-etsy-shop).",
+        },
       ]}
       faqs={[
         {

@@ -55,10 +55,10 @@ function Chevron() {
 }
 
 /** The standing disclaimer shown under every calculator. */
-export function DisclaimerNote() {
+export function DisclaimerNote({ text = CALCULATOR_DISCLAIMER }: { text?: string }) {
   return (
     <p className="mt-6 rounded-xl bg-background p-4 text-xs leading-relaxed text-ink-faint">
-      {CALCULATOR_DISCLAIMER}
+      {text}
     </p>
   );
 }

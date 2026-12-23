@@ -19,6 +19,43 @@ export type { RoasInput, RoasResult } from "./advertising";
 export { computeMonthlyProfit } from "./monthly-profit";
 export type { MonthlyProfitInput, MonthlyProfitResult } from "./monthly-profit";
 
+export {
+  calculateAmazonProfit,
+  computeAcos,
+  computeFbaStorage,
+} from "./amazon";
+export type {
+  AmazonFulfillment,
+  AmazonProfitInput,
+  AmazonResult,
+  AcosInput,
+  AcosResult,
+  FbaStorageInput,
+  FbaStorageResult,
+} from "./amazon";
+
+export { calculateEbayProfit, ebayEffectiveFeePercent } from "./ebay";
+export type { EbayInput, EbayResult } from "./ebay";
+
+export { calculateShopifyProfit, computeShopifyMonthlyCost } from "./shopify";
+export type {
+  ShopifyInput,
+  ShopifyResult,
+  ShopifyMonthlyCostInput,
+  ShopifyMonthlyCostResult,
+} from "./shopify";
+
+export {
+  solveBreakEvenPrice,
+  solvePriceForMargin,
+  summarizeMarketplace,
+  unitsToCoverFixedCost,
+} from "./marketplace";
+export type { SummarizeMarketplaceInput } from "./marketplace";
+
+export { compareMarketplaces } from "./comparison";
+export type { ComparisonRow, MarketplaceComparisonResult } from "./comparison";
+
 export { getCurrencyWarnings } from "./currency";
 export type { CurrencyWarning, CurrencyWarningCode, CurrencyContext } from "./currency";
 

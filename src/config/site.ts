@@ -7,7 +7,7 @@ export const site = {
   name: "EtsyCalc",
   tagline: "Calculate Better. Sell Smarter. Grow Profitably.",
   description:
-    "EtsyCalc is a free seller business toolkit: Etsy profit and fee calculators, pricing and ROAS tools, and a US sales tax nexus checker. Know your real profit and make better decisions — no sign-up.",
+    "EtsyCalc is a free seller business toolkit: Etsy profit and fee calculators plus Amazon, eBay and Shopify profit tools, marketplace comparison and a US sales tax nexus checker. Know your real selling profit — no sign-up.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://etsycalc.com").replace(/\/$/, ""),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@etsycalc.com",
   locale: "en_US",

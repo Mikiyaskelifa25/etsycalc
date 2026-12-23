@@ -2,6 +2,7 @@
 
 import { ARTICLE_SUMMARIES } from "@/content/blog/summaries";
 import { CALCULATORS, calculatorPath } from "@/config/calculators";
+import { MARKETPLACE_HUBS } from "@/config/marketplace-tools";
 import { cn } from "@/lib/utils/cn";
 import { BarChart3, ChevronDown, Menu, Scale, X } from "lucide-react";
 import Link from "next/link";
@@ -65,7 +66,7 @@ function NavDropdown({ label, children }: { label: string; children: (close: () 
         />
       </button>
       {open ? (
-        <div className="absolute left-0 top-full z-50 mt-1 w-80 rounded-xl border border-line bg-surface p-2 shadow-lg">
+        <div className="absolute left-0 top-full z-50 mt-1 max-h-[min(70vh,calc(100dvh-5rem))] w-80 overflow-y-auto rounded-xl border border-line bg-surface p-2 shadow-lg">
           {children(close)}
         </div>
       ) : null}
@@ -154,10 +155,47 @@ export function SiteHeader() {
                       </Link>
                     );
                   })}
+                  <p className="mt-2 border-t border-line px-2.5 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-ink-faint">
+                    Marketplaces
+                  </p>
+                  {MARKETPLACE_HUBS.map((hub) => {
+                    const Icon = hub.icon;
+                    return (
+                      <Link
+                        key={hub.id}
+                        href={hub.path}
+                        onClick={close}
+                        className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
+                      >
+                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
+                          <Icon className="h-4 w-4" aria-hidden />
+                        </span>
+                        <span>
+                          <span className="block text-sm font-semibold text-ink">{hub.name} calculators</span>
+                          <span className="block text-xs leading-snug text-ink-soft">{hub.description}</span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                  <Link
+                    href="/marketplace-profit-comparison"
+                    onClick={close}
+                    className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
+                  >
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
+                      <Scale className="h-4 w-4" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-ink">Marketplace profit comparison</span>
+                      <span className="block text-xs leading-snug text-ink-soft">
+                        Compare Etsy, Amazon, eBay and Shopify for one product.
+                      </span>
+                    </span>
+                  </Link>
                   <Link
                     href="/sales-tax-nexus"
                     onClick={close}
-                    className="flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-brand-soft"
+                    className="mt-2 flex items-start gap-3 rounded-lg border-t border-line p-2.5 pt-3 transition-colors hover:bg-brand-soft"
                   >
                     <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
                       <Scale className="h-4 w-4" aria-hidden />
@@ -253,6 +291,25 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <p className="px-1 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-ink-faint">Marketplaces</p>
+          {MARKETPLACE_HUBS.map((hub) => {
+            const Icon = hub.icon;
+            return (
+              <Link
+                key={hub.id}
+                href={hub.path}
+                className="flex items-center gap-3 rounded-lg p-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand-soft"
+              >
+                <Icon className="h-4 w-4 text-brand" aria-hidden />
+                {hub.name} calculators
+              </Link>
+            );
+          })}
+          <Link href="/marketplace-profit-comparison" className="flex items-center gap-3 rounded-lg p-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand-soft">
+            <Scale className="h-4 w-4 text-brand" aria-hidden />
+            Marketplace profit comparison
+          </Link>
+          <p className="px-1 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-ink-faint">Nexus</p>
           <Link href="/sales-tax-nexus" className="flex items-center gap-3 rounded-lg p-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand-soft">
             <Scale className="h-4 w-4 text-brand" aria-hidden />
             US Sales Tax Nexus Checker

@@ -11,7 +11,14 @@ export type CalculatorId =
   | "discount"
   | "roas"
   | "monthly"
-  | "handmade";
+  | "handmade"
+  | "amazon"
+  | "amazon-acos"
+  | "amazon-storage"
+  | "ebay"
+  | "shopify"
+  | "shopify-monthly"
+  | "comparison";
 
 /** Result card tone used by shared stat components. */
 export type ResultTone = "neutral" | "positive" | "negative" | "brand";
